@@ -1,0 +1,203 @@
+.nav {
+  height: 6.5625rem;
+  display: flex;
+  align-items: center;
+  gap: 1.875rem;
+}
+.brand {
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.05667em;
+}
+.brand span {
+  color: var(--accent);
+}
+nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+.theme-toggle {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+@media (max-width: 43.75em) {
+  .nav {
+    height: 5.3125rem;
+  }
+  .brand {
+    font-size: 1.6875rem;
+  }
+}
+.nav {
+  border-bottom: 0.0625rem solid #b59c6c;
+}
+nav {
+  font-size: 0.9375rem;
+  gap: 1.5rem;
+}
+.theme-toggle {
+  font-size: 1.5rem;
+  min-width: 2em;
+  min-height: 2.5rem;
+}
+@media (max-width: 43.75em) {
+  nav {
+    font-size: 0.75rem;
+    gap: 0.875rem;
+  }
+}
+@media (max-width: 24.375em) {
+  nav {
+    font-size: 0.75rem;
+    gap: 0.625rem;
+  }
+  .brand {
+    font-size: 1.5625rem;
+  }
+}
+.brand {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  isolation: isolate;
+}
+.brand .brand-letter {
+  display: inline-block;
+  color: inherit;
+  transform-origin: 50% 100%;
+}
+.brand .brand-dot {
+  display: inline-block;
+  color: var(--accent);
+  transform-origin: center bottom;
+}
+.brand::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  height: 0.055em;
+  background: var(--accent);
+  transform-origin: left center;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-letter {
+    animation: wordmark-rise 0.52s cubic-bezier(0.22, 0.8, 0.25, 1) both;
+    animation-delay: calc(var(--letter) * 65ms);
+  }
+  .brand-dot {
+    animation: wordmark-land 0.5s cubic-bezier(0.2, 0.75, 0.3, 1) 0.64s both;
+  }
+  .brand::after {
+    animation: wordmark-course 0.9s ease 0.2s both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-letter {
+    animation: none !important;
+    transform: none;
+    opacity: 1;
+  }
+  .brand-dot {
+    animation: none !important;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.brand::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand::after {
+    display: block;
+    opacity: 1;
+    transform: scaleX(1);
+    animation: none !important;
+  }
+}
+.nav nav > a {
+  white-space: nowrap;
+}
+@media (max-width: 30em) {
+  .nav {
+    height: auto;
+    min-height: 7rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    padding-bottom: 0.625rem;
+  }
+  .nav nav {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+  }
+  .nav .theme-toggle {
+    min-width: 2rem;
+    min-height: 2.5rem;
+  }
+  .nav .brand {
+    font-size: 1.6875rem;
+  }
+}
+
+@keyframes wordmark-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0.5em) rotate(-7deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-0.06em) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wordmark-land {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.9em) scale(0.8);
+  }
+  52% {
+    opacity: 1;
+    transform: translateY(0.06em) scale(1.14, 0.82);
+  }
+  76% {
+    opacity: 1;
+    transform: translateY(-0.12em) scale(0.96, 1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wordmark-course {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  35% {
+    opacity: 0.65;
+    transform: scaleX(0.68);
+  }
+  70% {
+    opacity: 0.4;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}

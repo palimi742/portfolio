@@ -1,0 +1,157 @@
+.field-notes {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  padding: 1.875rem;
+  border-left: 0.0625rem solid var(--line);
+  overflow: hidden;
+  background: linear-gradient(90deg, #bda56c10, transparent 12%), var(--panel);
+}
+.notes-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.125rem;
+  margin-bottom: 1.6875rem;
+  border-bottom: 0.1875rem double var(--line);
+}
+.notes-top .eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.125em;
+}
+.notes-top > span:last-child {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.island-category {
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+}
+.field-notes h3 {
+  font-size: 1.9375rem;
+  line-height: 1.2;
+  letter-spacing: -0.03103em;
+  font-weight: 500;
+  margin: 0.9375rem 0 0.625rem;
+  color: #5a4931;
+}
+.field-notes p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.field-notes h4 {
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0 0 0.75rem;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4375rem;
+  margin: 1.375rem 0;
+}
+.tags span {
+  border: 0.0625rem solid #b7a47d;
+  border-radius: 0.1875rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  padding: 0.375rem 0.5625rem;
+  color: var(--ink);
+}
+.notes-divider {
+  height: 0.0625rem;
+  background: var(--line);
+  margin: 0.0625rem 0 1rem;
+}
+/* All pages share one grid cell. Hidden content reserves the longest page's height. */
+.notes-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 1.5rem;
+  isolation: isolate;
+  min-width: 0;
+  width: 100%;
+}
+.project-page {
+  grid-area: 1/1;
+  min-width: 0;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  align-self: start;
+}
+.project-page.is-current {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+}
+.project-page .project-detail {
+  padding-bottom: 0;
+}
+.notes-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  align-items: center;
+  border-top: 0.0625rem solid var(--line);
+  padding-top: 1.0625rem;
+  margin-top: auto;
+}
+.notes-footer > span {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.03636em;
+  line-height: 1.6;
+}
+.notes-footer button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--accent);
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  min-height: 2.5rem;
+  padding: 0.4375rem 0;
+}
+body.night .field-notes h3 {
+  color: #e5d9b5;
+}
+body.night .tags span {
+  border-color: #87856e;
+}
+@media (max-width: 62.5em) {
+  .field-notes {
+    border-left: 0;
+    border-top: 0.0625rem solid var(--line);
+  }
+  .notes-top {
+    margin-bottom: 1.25rem;
+  }
+}
+@media (max-width: 43.75em) {
+  .field-notes {
+    padding: 1.5rem;
+  }
+  .field-notes h3 {
+    font-size: 1.75rem;
+  }
+  .notes-footer {
+    padding-top: 0.9375rem;
+  }
+}
+
+/* Reserve the longest island name so the footer never wraps differently. */
+.island-name-stack {
+  display: grid;
+}
+.island-name-stack > span {
+  grid-area: 1/1;
+}

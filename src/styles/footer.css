@@ -1,0 +1,17 @@
+footer {
+  border-top: 0.0625rem solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-top: 1.5625rem !important;
+  padding-bottom: 1.5625rem !important;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+@media (max-width: 43.75em) {
+  footer > span:nth-child(2) {
+    display: none;
+  }
+}

@@ -1,0 +1,164 @@
+.chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.625rem;
+  border-top: 0.0625rem solid var(--line);
+  margin-bottom: 1.4375rem;
+}
+.chart-heading h2 {
+  letter-spacing: -0.03043em;
+  font-weight: 500;
+  margin: 0.75rem 0 0;
+}
+.chart-coordinate {
+  text-align: right;
+  font-size: 0.5rem;
+  line-height: 2;
+  letter-spacing: 0.125em;
+  color: var(--muted);
+}
+.voyage-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 2.1875rem 0 4.375rem;
+}
+.project-index > .eyebrow {
+  color: var(--muted);
+}
+.project-index button {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: 0;
+  border-top: 0.0625rem solid var(--line);
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.project-index button > span:first-child {
+  color: var(--muted);
+}
+.project-index button > span:last-child {
+  margin-left: auto;
+}
+.project-index button[aria-pressed="true"] {
+  color: var(--accent);
+}
+@media (max-width: 43.75em) {
+  .chart-heading {
+    padding-top: 1.4375rem;
+  }
+  .chart-coordinate {
+    display: none;
+  }
+  .voyage-bottom {
+    grid-template-columns: 1fr;
+    padding-bottom: 2.8125rem;
+  }
+}
+.project-index button {
+  border-color: #cfbd96;
+}
+.full-chart {
+  display: block;
+  border-bottom: 0.0625rem solid var(--line);
+  padding-bottom: 0.25rem;
+}
+.full-chart:hover {
+  color: var(--accent);
+}
+@media (max-width: 43.75em) {
+  .full-chart {
+    display: block;
+    letter-spacing: 0.06667em;
+  }
+}
+.voyage-bottom {
+  gap: 3.5rem;
+  padding-top: 2.625rem;
+  padding-bottom: 4.0625rem;
+  align-items: start;
+}
+.project-index > .eyebrow {
+  letter-spacing: 0.12727em;
+  margin-bottom: 1.25rem;
+}
+.project-index button {
+  line-height: 1.6;
+  padding: 0.9375rem 0;
+  gap: 1rem;
+}
+.project-index button > span:first-child {
+  font-size: 0.75rem;
+}
+.project-index button > span:last-child {
+  font-size: 1.25rem;
+}
+@media (max-width: 62.5em) {
+  .voyage-bottom {
+    gap: 1.875rem;
+  }
+}
+@media (max-width: 43.75em) {
+  .voyage-bottom {
+    gap: 1.875rem;
+    padding-top: 2rem;
+  }
+  .project-index button {
+    padding: 0.9375rem 0;
+  }
+}
+.chart-heading h2 {
+  font-size: 1.6875rem;
+  line-height: 1.35;
+}
+.full-chart {
+  font-size: 0.75rem;
+  line-height: 1.7;
+  letter-spacing: 0.04167em;
+  max-width: 16.25em;
+}
+.project-index > .eyebrow {
+  font-size: 0.75rem;
+}
+.project-index button {
+  font-size: 1.0625rem;
+}
+@media (max-width: 43.75em) {
+  .chart-heading {
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: start;
+  }
+  .chart-heading h2 {
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+  .chart-heading .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.05455em;
+  }
+  .full-chart {
+    font-size: 0.75rem;
+    line-height: 1.6;
+    max-width: none;
+    margin-left: 0;
+    text-align: left;
+  }
+  .full-chart br {
+    display: block;
+  }
+  .project-index button {
+    font-size: 1.0625rem;
+  }
+}
+@media (max-width: 24.375em) {
+  .full-chart {
+    font-size: 0.75rem;
+    max-width: none;
+  }
+  .chart-heading h2 {
+    font-size: 1.4375rem;
+  }
+}

@@ -1,0 +1,41 @@
+import { useEffect, useState } from "react";
+import Header from "./components/Header.jsx";
+import Hero from "./components/Hero.jsx";
+import ProjectVoyage from "./components/ProjectVoyage.jsx";
+import About from "./components/About.jsx";
+import Toolkit from "./components/Toolkit.jsx";
+import Contact from "./components/Contact.jsx";
+import Footer from "./components/Footer.jsx";
+
+export default function App() {
+  const [night, setNight] = useState(false);
+  const [bearingLabel, setBearingLabel] = useState("Water Seven");
+
+  useEffect(() => {
+    document.body.classList.toggle("night", night);
+  }, [night]);
+
+  useEffect(() => {
+    // Hash links opened directly must wait until React has mounted their targets.
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
+  return (
+    <>
+      <Header
+        night={night}
+        onToggleTheme={() => setNight((value) => !value)}
+        onNavigate={setBearingLabel}
+      />
+      <main>
+        <Hero bearingLabel={bearingLabel} />
+        <ProjectVoyage onSelectIsland={setBearingLabel} />
+        <About />
+        <Toolkit />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}

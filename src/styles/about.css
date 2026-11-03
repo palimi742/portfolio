@@ -1,0 +1,136 @@
+.about {
+  border-top: 0.0625rem solid var(--line);
+  border-bottom: 0.0625rem solid var(--line);
+  padding: 4.0625rem 0;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 5rem;
+}
+.about h2 {
+  font-size: 3.375rem;
+  line-height: 1.08;
+  letter-spacing: -0.03704em;
+  font-weight: 450;
+  margin: 1.5625rem 0;
+}
+.about-copy p {
+  color: var(--muted);
+  margin: 0 0 1.0625rem;
+}
+.about-copy p:first-child {
+  color: var(--ink);
+}
+.education {
+  display: flex;
+  align-items: center;
+  gap: 0.8125rem;
+  border-top: 0.0625rem solid var(--line);
+}
+.education strong {
+  display: block;
+  font-weight: 500;
+}
+.education div > span {
+  display: block;
+}
+@media (max-width: 43.75em) {
+  .about {
+    padding: 2.8125rem 0;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about h2 {
+    font-size: 2.8125rem;
+  }
+}
+.about {
+  background: #eae0c8;
+}
+body.night .about {
+  background: #2b322b;
+}
+.about-copy p {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  margin-bottom: 1.375rem;
+}
+.about-copy p:first-child {
+  font-size: 1.3125rem;
+  line-height: 1.65;
+}
+.education strong {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.education div > span {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  margin-top: 0.375rem;
+  color: var(--muted);
+}
+.education {
+  padding-top: 1.5625rem;
+  margin-top: 1.75rem;
+}
+@media (max-width: 43.75em) {
+  .about-copy p {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+  .about-copy p:first-child {
+    font-size: 1.25rem;
+    line-height: 1.65;
+  }
+  .education strong {
+    font-size: 1rem;
+  }
+  .education div > span {
+    font-size: 0.875rem;
+  }
+}
+.portrait {
+  width: min(100%, 18rem);
+  margin: 1.75rem 0 0;
+  padding: 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 0.3rem 0.8rem #46351b14;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+.portrait figcaption {
+  padding: 0.65rem 0.3rem 0.3rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink);
+  font-weight: 500;
+}
+.portrait figcaption span {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+.about-copy {
+  align-self: center;
+}
+@media (max-width: 43.75em) {
+  .portrait {
+    width: min(100%, 19rem);
+    margin: 1.5rem 0 2rem;
+  }
+  .about-grid {
+    gap: 1.25rem;
+  }
+  .about-copy {
+    align-self: start;
+  }
+}

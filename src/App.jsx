@@ -6,10 +6,11 @@ import About from "./components/About.jsx";
 import Toolkit from "./components/Toolkit.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
+import { projects } from "./data/projects.js";
 
 export default function App() {
   const [night, setNight] = useState(false);
-  const [bearingLabel, setBearingLabel] = useState("Water Seven");
+  const [bearingLabel, setBearingLabel] = useState(projects[0].island);
 
   useEffect(() => {
     document.body.classList.toggle("night", night);

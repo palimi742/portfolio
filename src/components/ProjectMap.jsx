@@ -6,7 +6,7 @@ export default function ProjectMap({ selected, visited, onSelect }) {
   return (
     <div
       className="chart illustrated-chart"
-      aria-label="Interactive nautical chart with five project islands"
+      aria-label="Interactive nautical chart with project islands"
     >
       <img
         className="chart-artwork"
@@ -51,7 +51,7 @@ export default function ProjectMap({ selected, visited, onSelect }) {
       </div>
       <div className="chart-bottom">
         <span>◌ SELECT AN ISLAND TO OPEN ITS SHIP'S LOG</span>
-        <span id="explored">0{visited.size} / 05 EXPLORED</span>
+        <span id="explored">0{visited.size} / {String(projects.length).padStart(2, "0")} EXPLORED</span>
       </div>
     </div>
   );

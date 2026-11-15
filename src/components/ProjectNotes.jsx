@@ -42,6 +42,7 @@ function ProjectPage({ project, active, shouldAnimate }) {
       <div className="notes-divider" />
       <h4>Inside the build</h4>
       <p className="project-detail">{project.detail}</p>
+      {project.repository && <a href={project.repository}>View on GitHub</a>}
     </section>
   );
 }
@@ -55,7 +56,7 @@ export default function ProjectNotes({ selected, hasInteracted, onNext }) {
     >
       <div className="notes-top">
         <span className="eyebrow">SHIP’S LOG</span>
-        <span id="project-index">0{index + 1} / 05</span>
+        <span id="project-index">0{index + 1} / {String(projects.length).padStart(2, "0")}</span>
       </div>
       {/* Inactive pages still size this shared grid cell, keeping the map steady. */}
       <div className="notes-stack">

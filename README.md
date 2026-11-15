@@ -22,7 +22,7 @@ npm run preview
 
 - `src/App.jsx`: section order, theme and Log Pose label state.
 - `src/components/`: header, intro, project map and notes, quotes, about, toolkit, contact and footer.
-- `src/data/projects.js`: the five projects, tags, island labels, map positions and ship destinations.
+- `src/data/projects.js`: the projects, tags, island labels, map positions and ship destinations.
 - `src/data/site.js`: the displayed chart revision, currently 027 (following 26 saved Sites versions).
 - `src/hooks/useZoroQuote.js`: quote UI state and lifecycle cleanup.
 - `src/services/quote-service.mjs`: persistent quote quota, caching and request coordination.

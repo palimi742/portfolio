@@ -9,20 +9,6 @@ export default function About() {
             <br />
             <span className="serif">building.</span>
           </h2>
-          <figure className="portrait">
-            <img
-              src="assets/christian-palomo-portrait.png"
-              alt="Christian Palomo smiling"
-              width="1086"
-              height="1448"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>
-              {" "}
-              Christian Palomo <span>University of Houston</span>
-            </figcaption>
-          </figure>
         </div>
         <div className="about-copy">
           <p>

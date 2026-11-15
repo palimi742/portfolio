@@ -91,42 +91,10 @@ body.night .about {
     font-size: 0.875rem;
   }
 }
-.portrait {
-  width: min(100%, 18rem);
-  margin: 1.75rem 0 0;
-  padding: 0.5rem;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  box-shadow: 0 0.3rem 0.8rem #46351b14;
-}
-.portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3/4;
-  object-fit: cover;
-}
-.portrait figcaption {
-  padding: 0.65rem 0.3rem 0.3rem;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: var(--ink);
-  font-weight: 500;
-}
-.portrait figcaption span {
-  display: block;
-  font-size: 0.8125rem;
-  color: var(--muted);
-  font-weight: 400;
-}
 .about-copy {
   align-self: center;
 }
 @media (max-width: 43.75em) {
-  .portrait {
-    width: min(100%, 19rem);
-    margin: 1.5rem 0 2rem;
-  }
   .about-grid {
     gap: 1.25rem;
   }

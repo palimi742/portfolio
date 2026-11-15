@@ -1,5 +1,22 @@
 export const projects = [
   {
+    id: "grocery-pos",
+    island: "Loguetown",
+    title: "Grocery Store POS",
+    category: "DATABASE APPLICATION · NOV 2026",
+    description:
+      "A team-built grocery store point-of-sale system with a React frontend, an Express API, and a MySQL database.",
+    tags: ["React", "Node.js", "Express", "MySQL"],
+    detail:
+      "The project pairs a relational grocery-store schema and seed data with an API and a browser interface for store operations.",
+    repository: "https://github.com/palimi742/database-team-7",
+    x: "24%",
+    y: "24%",
+    position: { x: "28%", y: "19%" },
+    label: "Explore Loguetown: Grocery Store POS",
+    shortTitle: "Grocery Store POS",
+  },
+  {
     id: "cinema",
     island: "Water Seven",
     title: "Movie discovery & favorites",

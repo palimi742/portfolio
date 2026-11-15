@@ -12,7 +12,7 @@ npm run dev
 Open the URL Vite prints (normally `http://127.0.0.1:4174`). Edits update the preview automatically.
 
 ```sh
-npm test       
+npm test
 # Quote storage, quota, reset, error and concurrency behavior
 npm run build # Production assets in dist/
 npm run preview
@@ -42,6 +42,5 @@ Edit `src/`, `public/` and the root `index.html`; `dist/` is generated output. L
 - Quote requests retain their existing persistent limit and cross-tab locking.
 
 ## Publishing
-
 
 For each future published update, advance `chartRevision` in `src/data/site.js` once before packaging. Do not increment it on every development build. Package and deploy the pushed source with the Sites workflow after validation.

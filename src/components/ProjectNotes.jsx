@@ -36,13 +36,19 @@ function ProjectPage({ project, active, shouldAnimate }) {
       <p className="project-description">{project.description}</p>
       <div className="tags">
         {project.tags.map((tag) => (
-          <span key={tag}>{tag}</span>
+          <span key={tag} data-technology={tag}>
+            {tag}
+          </span>
         ))}
       </div>
       <div className="notes-divider" />
       <h4>Inside the build</h4>
       <p className="project-detail">{project.detail}</p>
-      {project.repository && <a href={project.repository}>View on GitHub</a>}
+      {project.repository && (
+        <a className="project-repository" href={project.repository}>
+          View on GitHub
+        </a>
+      )}
     </section>
   );
 }
@@ -88,7 +94,7 @@ export default function ProjectNotes({ selected, hasInteracted, onNext }) {
           aria-label="Explore the next project island"
           onClick={onNext}
         >
-          Next island →
+          Next island
         </button>
       </div>
     </aside>

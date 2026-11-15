@@ -9,7 +9,7 @@ export default function Footer() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Sunny image source ↗
+          Sunny image source
         </a>
       </span>
       <a href="#">Back to the desk ↑</a>

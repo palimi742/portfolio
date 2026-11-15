@@ -18,33 +18,6 @@
   letter-spacing: 0.125em;
   color: var(--muted);
 }
-.voyage-bottom {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 2.1875rem 0 4.375rem;
-}
-.project-index > .eyebrow {
-  color: var(--muted);
-}
-.project-index button {
-  display: flex;
-  align-items: center;
-  background: none;
-  border: 0;
-  border-top: 0.0625rem solid var(--line);
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-}
-.project-index button > span:first-child {
-  color: var(--muted);
-}
-.project-index button > span:last-child {
-  margin-left: auto;
-}
-.project-index button[aria-pressed="true"] {
-  color: var(--accent);
-}
 @media (max-width: 43.75em) {
   .chart-heading {
     padding-top: 1.4375rem;
@@ -52,13 +25,6 @@
   .chart-coordinate {
     display: none;
   }
-  .voyage-bottom {
-    grid-template-columns: 1fr;
-    padding-bottom: 2.8125rem;
-  }
-}
-.project-index button {
-  border-color: #cfbd96;
 }
 .full-chart {
   display: block;
@@ -74,41 +40,6 @@
     letter-spacing: 0.06667em;
   }
 }
-.voyage-bottom {
-  gap: 3.5rem;
-  padding-top: 2.625rem;
-  padding-bottom: 4.0625rem;
-  align-items: start;
-}
-.project-index > .eyebrow {
-  letter-spacing: 0.12727em;
-  margin-bottom: 1.25rem;
-}
-.project-index button {
-  line-height: 1.6;
-  padding: 0.9375rem 0;
-  gap: 1rem;
-}
-.project-index button > span:first-child {
-  font-size: 0.75rem;
-}
-.project-index button > span:last-child {
-  font-size: 1.25rem;
-}
-@media (max-width: 62.5em) {
-  .voyage-bottom {
-    gap: 1.875rem;
-  }
-}
-@media (max-width: 43.75em) {
-  .voyage-bottom {
-    gap: 1.875rem;
-    padding-top: 2rem;
-  }
-  .project-index button {
-    padding: 0.9375rem 0;
-  }
-}
 .chart-heading h2 {
   font-size: 1.6875rem;
   line-height: 1.35;
@@ -118,12 +49,6 @@
   line-height: 1.7;
   letter-spacing: 0.04167em;
   max-width: 16.25em;
-}
-.project-index > .eyebrow {
-  font-size: 0.75rem;
-}
-.project-index button {
-  font-size: 1.0625rem;
 }
 @media (max-width: 43.75em) {
   .chart-heading {
@@ -149,9 +74,6 @@
   .full-chart br {
     display: block;
   }
-  .project-index button {
-    font-size: 1.0625rem;
-  }
 }
 @media (max-width: 24.375em) {
   .full-chart {
@@ -160,5 +82,146 @@
   }
   .chart-heading h2 {
     font-size: 1.4375rem;
+  }
+}
+
+.project-preview {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 5;
+  row-gap: 0;
+  min-width: 0;
+  scroll-snap-align: start;
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--panel);
+  padding: 1.25rem;
+}
+
+.project-preview h4 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+}
+
+.project-preview p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.project-preview-tags {
+  display: flex;
+  align-items: flex-start;
+  align-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.project-preview summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.project-preview summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-preview summary::before {
+  content: "+" / "";
+  margin-right: 0.5rem;
+}
+
+.project-preview details[open] summary::before {
+  content: "−" / "";
+}
+
+.project-index {
+  margin: 2.5rem 0;
+  scroll-margin-top: 5rem;
+}
+
+.project-index-heading,
+.project-rail-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-index-heading {
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.project-index-heading h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.project-rail-controls button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.project-rail-controls button:hover {
+  border-color: var(--accent);
+}
+
+.project-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2rem) / 3);
+  gap: 0 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  scroll-snap-type: x mandatory;
+}
+
+.project-preview-tags li {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.125rem 0.5rem;
+}
+
+.voyage > .crew-note {
+  margin-bottom: 3rem;
+}
+
+@media (max-width: 62.5em) {
+  .project-rail {
+    grid-auto-columns: calc((100% - 1rem) / 2);
+  }
+}
+
+@media (max-width: 43.75em) {
+  .project-rail {
+    grid-auto-columns: 100%;
+  }
+}
+
+.project-preview-footer {
+  min-height: 3.5rem;
+  padding: 0;
+  border: 0;
+}
+
+@media (max-width: 43.75em) {
+  .project-preview {
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-row: auto;
   }
 }

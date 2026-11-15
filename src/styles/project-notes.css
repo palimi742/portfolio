@@ -155,3 +155,91 @@ body.night .tags span {
 .island-name-stack > span {
   grid-area: 1/1;
 }
+
+.project-repository {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  background: var(--ink);
+  color: var(--panel);
+  font-weight: 600;
+}
+
+.project-repository:hover,
+.project-repository:focus-visible {
+  color: var(--panel);
+  text-decoration: underline;
+}
+
+[data-technology="React"] {
+  --technology-day: #08748b;
+  --technology-night: #61dafb;
+}
+
+[data-technology="Node.js"] {
+  --technology-day: #396d25;
+  --technology-night: #92d36e;
+}
+
+[data-technology="Express"] {
+  --technology-day: #494342;
+  --technology-night: #e2d9d4;
+}
+
+[data-technology="MySQL"] {
+  --technology-day: #216386;
+  --technology-night: #8ad0f5;
+}
+
+[data-technology="JavaScript"] {
+  --technology-day: #715900;
+  --technology-night: #f7df1e;
+}
+
+[data-technology="React Router"] {
+  --technology-day: #a82e36;
+  --technology-night: #ff919a;
+}
+
+[data-technology="TMDB API"] {
+  --technology-day: #087057;
+  --technology-night: #72e2bd;
+}
+
+[data-technology="Python"] {
+  --technology-day: #265f91;
+  --technology-night: #8bc8ff;
+}
+
+[data-technology="Firebase"] {
+  --technology-day: #904700;
+  --technology-night: #ffbb57;
+}
+
+[data-technology="HTML / CSS"] {
+  --technology-day: #a74023;
+  --technology-night: #ffa184;
+}
+
+[data-technology="C++"] {
+  --technology-day: #175599;
+  --technology-night: #91bcff;
+}
+
+.tags [data-technology],
+.project-preview-tags [data-technology] {
+  --technology-color: var(--technology-day, var(--muted));
+  color: var(--technology-color);
+  background: color-mix(in srgb, var(--technology-color) 13%, var(--panel));
+  border-color: color-mix(in srgb, var(--technology-color) 55%, var(--panel));
+  font-weight: 800;
+}
+
+body.night .tags [data-technology],
+body.night .project-preview-tags [data-technology] {
+  --technology-color: var(--technology-night, var(--muted));
+}

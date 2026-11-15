@@ -51,9 +51,6 @@
     padding: 1.25rem 0.625rem;
   }
 }
-.crew-note {
-  border-left: 0.1875rem double var(--line);
-}
 .sidekick {
   width: 14.375rem;
 }

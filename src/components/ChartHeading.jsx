@@ -11,7 +11,7 @@ export default function ChartHeading() {
         target="_blank"
         rel="noopener"
       >
-        VIEW THE FULL-SIZE CHART ↗
+        VIEW THE FULL-SIZE CHART
         <br />
         FIVE STOPS. NO WRONG TURNS.
       </a>

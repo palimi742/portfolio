@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createQuoteService } from "../services/quote-service.mjs";
 
-const DEFAULT_HINT = "RORONOA ZORO · RANDOM QUOTE ↗";
+const DEFAULT_HINT = "RORONOA ZORO · RANDOM QUOTE";
 function resetLabel(resetsAt) {
   const minutes = Math.max(1, Math.ceil((resetsAt - Date.now()) / 60000));
   const hours = Math.floor(minutes / 60);
@@ -34,7 +34,7 @@ export function useZoroQuote() {
         : status.paused
           ? `LIVE QUOTES RESUME IN ${resetLabel(status.resetsAt)} · CLICK FOR SAVED QUOTES`
           : previous.includes("RESUME IN")
-            ? "LIVE QUOTES READY · CLICK ZORO ↗"
+            ? "LIVE QUOTES READY · SELECT ZORO"
             : previous,
     );
   }
@@ -72,10 +72,10 @@ export function useZoroQuote() {
       );
       setHint(
         result.source === "live"
-          ? "ZORO · VIA ANIMECHAN · CLICK FOR ANOTHER ↗"
+          ? "ZORO · VIA ANIMECHAN · SELECT FOR ANOTHER"
           : result.source === "saved"
-            ? "ZORO · SAVED QUOTE · CLICK FOR ANOTHER ↗"
-            : "QUOTE SERVICE UNAVAILABLE · TRY AGAIN ↗",
+            ? "ZORO · SAVED QUOTE · SELECT FOR ANOTHER"
+            : "QUOTE SERVICE UNAVAILABLE · TRY AGAIN",
       );
       refreshHint();
     } finally {

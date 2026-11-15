@@ -1,7 +1,7 @@
 const links = [
   { href: "#work", label: "Chart / Work" },
   { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact ↗", bearing: "Contact" },
+  { href: "#contact", label: "Contact", bearing: "Contact" },
 ];
 
 export default function Header({ night, onToggleTheme, onNavigate }) {

@@ -8,19 +8,19 @@ export default function Contact() {
           Let’s build
           <br />
           <a href="mailto:christianpalomo65@gmail.com">
-            <span className="serif">something.</span> ↗
+            <span className="serif">something.</span>
           </a>
         </h2>
         <div className="contact-links">
           <a href="mailto:christianpalomo65@gmail.com">
-            christianpalomo65@gmail.com ↗
+            christianpalomo65@gmail.com
           </a>
           <a
             href="https://www.linkedin.com/in/christian-palomo-437a9a2a8/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            LinkedIn ↗
+            LinkedIn
           </a>
         </div>
       </div>

@@ -17,6 +17,10 @@ export default function App() {
   }, [night]);
 
   useEffect(() => {
+    if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      return;
+    }
     // Hash links opened directly must wait until React has mounted their targets.
     const target = document.getElementById(window.location.hash.slice(1));
     target?.scrollIntoView({ behavior: "instant" });

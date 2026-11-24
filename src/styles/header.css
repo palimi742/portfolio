@@ -70,11 +70,6 @@ nav {
   color: inherit;
   transform-origin: 50% 100%;
 }
-.brand .brand-dot {
-  display: inline-block;
-  color: var(--accent);
-  transform-origin: center bottom;
-}
 .brand::after {
   content: "";
   position: absolute;
@@ -91,20 +86,12 @@ nav {
     animation: wordmark-rise 0.52s cubic-bezier(0.22, 0.8, 0.25, 1) both;
     animation-delay: calc(var(--letter) * 65ms);
   }
-  .brand-dot {
-    animation: wordmark-land 0.5s cubic-bezier(0.2, 0.75, 0.3, 1) 0.64s both;
-  }
   .brand::after {
     animation: wordmark-course 0.9s ease 0.2s both;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .brand-letter {
-    animation: none !important;
-    transform: none;
-    opacity: 1;
-  }
-  .brand-dot {
     animation: none !important;
     transform: none;
     opacity: 1;
@@ -159,24 +146,6 @@ nav {
   70% {
     opacity: 1;
     transform: translateY(-0.06em) rotate(1deg);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes wordmark-land {
-  0% {
-    opacity: 0;
-    transform: translateY(-0.9em) scale(0.8);
-  }
-  52% {
-    opacity: 1;
-    transform: translateY(0.06em) scale(1.14, 0.82);
-  }
-  76% {
-    opacity: 1;
-    transform: translateY(-0.12em) scale(0.96, 1.04);
   }
   100% {
     opacity: 1;

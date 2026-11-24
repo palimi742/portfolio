@@ -79,6 +79,7 @@ export default function ProjectVoyage({ onSelectIsland }) {
           </div>
         </div>
         <div
+          ref={projectRail}
           className="project-rail"
           id="project-rail"
           role="region"

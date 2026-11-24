@@ -7,7 +7,7 @@ const links = [
 export default function Header({ night, onToggleTheme, onNavigate }) {
   return (
     <header className="nav wrap">
-      <a className="brand" href="#" aria-label="palomo. — back to top">
+      <a className="brand" href="#" aria-label="palomo — back to top">
         {[..."palomo"].map((letter, index) => (
           <span
             key={index}
@@ -18,9 +18,6 @@ export default function Header({ night, onToggleTheme, onNavigate }) {
             {letter}
           </span>
         ))}
-        <span className="brand-dot" aria-hidden="true">
-          .
-        </span>
       </a>
       <nav aria-label="Main navigation">
         {links.map((link) => (

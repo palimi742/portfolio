@@ -1,4 +1,12 @@
+import { motion, useReducedMotion } from "motion/react";
+
 export default function Hero({ bearingLabel }) {
+  const reduceMotion = useReducedMotion();
+  const reveal = (delay) => ({
+    initial: reduceMotion ? false : { opacity: 0, y: "0.65em", rotate: 3 },
+    animate: { opacity: 1, y: 0, rotate: 0 },
+    transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] },
+  });
   return (
     <section className="wrap chart-intro">
       <div>
@@ -6,10 +14,37 @@ export default function Hero({ bearingLabel }) {
           <span className="dot"></span> CHRISTIAN PALOMO · THE GRAND LINE OF
           CODE{" "}
         </div>
-        <h1>
-          Charting my own
+        <h1 className="voyage-title" aria-label="Charting my own Grand Line.">
+          <span className="title-opening" aria-hidden="true">
+            {["Charting", "my", "own"].map((word, index) => (
+              <motion.span
+                className="title-word"
+                key={word}
+                {...reveal(index * 0.1)}
+              >
+                {word}
+                {index < 2 ? " " : ""}
+              </motion.span>
+            ))}
+          </span>
           <br />
-          <span className="accent">Grand Line.</span>
+          <span className="title-destination accent" aria-hidden="true">
+            <motion.span className="title-word" {...reveal(0.35)}>
+              Grand Line.
+            </motion.span>
+            <svg className="title-course" viewBox="0 0 440 38" fill="none">
+              <motion.path
+                d="M6 26 C105 5 255 8 404 17 L391 7 M404 17 L389 27"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.75 }}
+                transition={{ duration: 1.25, delay: 0.8, ease: "easeInOut" }}
+              />
+            </svg>
+          </span>
         </h1>
         <p>
           {" "}

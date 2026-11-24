@@ -313,3 +313,26 @@
     filter: brightness(1.08);
   }
 }
+
+.title-word {
+  display: inline-block;
+  white-space: pre;
+  transform-origin: left bottom;
+}
+.title-destination {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.22em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  letter-spacing: -0.055em;
+}
+.title-course {
+  position: absolute;
+  left: 0;
+  bottom: -0.07em;
+  width: 100%;
+  height: 0.48em;
+  overflow: visible;
+  pointer-events: none;
+}

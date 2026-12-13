@@ -1,29 +1,54 @@
-# Hi, I'm Christian Palomo 👋
+# Personal Portfolio
 
-Computer science student at the **University of Houston**, pursuing my B.S. with an expected graduation in **December 2027**.
+My personal portfolio, inspired by the world of One Piece and built with React and Vite. It brings together an interactive project map, animated navigation, an about section, a toolkit, and contact links in a responsive layout with light and dark themes.
 
-I learn by building—from web applications and mobile tools to image-processing algorithms and C++ games. I enjoy connecting useful interfaces with the logic and data behind them.
+## Stack
 
-[GitHub](https://github.com/palimi742) · [LinkedIn](https://www.linkedin.com/in/christian-palomo-437a9a2a8/)
+- React 19 + JavaScript
+- Vite 7 for development and production builds
+- CSS for styling and responsive layouts
+- Motion for animation
 
-## About me
+## Getting started
 
-- 👯 I'd like to collaborate on practical web apps, student-focused tools, and projects that connect people with shared interests.
-- 🤝 I'd welcome feedback on mobile app design, database architecture, and making full-stack applications ready for release.
-- 🌱 I'm expanding my skills in **TypeScript, Next.js, React Native, PostgreSQL, and Prisma** through hands-on projects.
-- 💬 Ask me about **React, JavaScript, Python image processing, C++, or what I'm building**.
-- ⚡ Fun fact: I brought my interest in **One Piece** into both a C++ game and my portfolio's design.
+1. Install dependencies:
 
-## Tools I work with
+   ```sh
+   npm install
+   ```
 
-**Languages:** JavaScript · TypeScript · Python · C++ · C · SQL · HTML · CSS
+2. Start the development server:
 
-**Web & mobile:** React · Next.js · React Native · Expo · Node.js · Express · Tailwind CSS
+   ```sh
+   npm run dev
+   ```
 
-**Data & libraries:** PostgreSQL · MySQL · Prisma · SQLite · Firebase · NumPy · OpenCV
+3. Open [localhost:4174](http://127.0.0.1:4174) in your browser. Changes update automatically while you work.
 
-**Development:** Git · GitHub · Vite · Linux
+## Configuration
 
-## Beyond code
+No environment variables are required for the current app. The quote feature requests Zoro quotes from the Animechan API and uses browser storage for its cache and request limit.
 
-I'm part of **SHPE's Web Development Committee**. Alongside school, I work at **H-E-B**, where teamwork and clear communication are part of every day.
+| File | Purpose |
+| --- | --- |
+| `src/data/projects.js` | Project content, map positions, and island labels |
+| `src/data/site.js` | Chart revision displayed on the site |
+| `src/components/` | Page sections and interactive components |
+| `src/styles/` | Theme, typography, and section styles |
+| `public/assets/` | Images and SVG artwork |
+| `src/services/quote-service.mjs` | Quote requests, caching, and quota handling |
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Generate production files in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm test` | Run the quote service tests |
+
+## Deployment
+
+Build the site with `npm run build` and serve the generated `dist/` directory. The existing deployment uses Sites.
+
+For a published site update, advance `chartRevision` in `src/data/site.js` once before packaging. Development builds do not need a revision change.

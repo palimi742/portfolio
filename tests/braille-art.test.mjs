@@ -83,3 +83,48 @@ test("hand tones vary smoothly and cropped wrists fade into the page", () => {
   assert.ok(strengths[20] > 0.8);
   assert.equal(dots[width - 1], 0);
 });
+
+test("scattered reveal groups preserve every dot and its color", () => {
+  const dots = new Uint8Array(32 * 16).map((_, i) => (i % 5 === 0 ? 2 : 1));
+  const rows = encodeBraille(dots, 32, 16);
+  const art = braillePaths(rows, 18, "dithered");
+  const circles = (path) => path.match(/M[^M]+/g)?.sort() ?? [];
+  assert.equal(art.batches.length, 18);
+  assert.ok(art.batches.filter((batch) => batch.monochrome).length > 12);
+  for (const color of ["monochrome", "flower"]) {
+    assert.deepEqual(
+      circles(art.batches.map((batch) => batch[color]).join("")),
+      circles(art[color]),
+    );
+  }
+  assert.deepEqual(braillePaths(rows, 18, "dithered"), art);
+});
+
+test("scanline batches sweep left to right without changing the artwork", () => {
+  const dots = new Uint8Array(64 * 16).fill(1);
+  const rows = encodeBraille(dots, 64, 16);
+  const scan = braillePaths(rows, 18, "scanline");
+  const dither = braillePaths(rows, 18, "dithered");
+  const meanX = (path) => {
+    const xs = [...path.matchAll(/M([\d.]+) /g)].map((match) =>
+      Number(match[1]),
+    );
+    return xs.reduce((sum, x) => sum + x, 0) / xs.length;
+  };
+  assert.ok(
+    meanX(scan.batches[0].monochrome) < meanX(scan.batches[17].monochrome),
+  );
+  assert.equal(scan.monochrome, dither.monochrome);
+  assert.equal(scan.flower, dither.flower);
+});
+
+test("scramble batches preserve the original geometry and spread dots across groups", () => {
+  const dots = new Uint8Array(32 * 16).map((_, i) => (i % 7 === 0 ? 2 : 1));
+  const rows = encodeBraille(dots, 32, 16);
+  const scramble = braillePaths(rows, 18, "scramble");
+  const dither = braillePaths(rows, 18, "dithered");
+  assert.equal(scramble.monochrome, dither.monochrome);
+  assert.equal(scramble.flower, dither.flower);
+  assert.ok(scramble.batches.every((batch) => batch.monochrome.length > 0));
+  assert.notDeepEqual(scramble.batches, dither.batches);
+});

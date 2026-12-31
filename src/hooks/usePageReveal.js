@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef } from "react";
-import { revealAnimation } from "../services/reveal-animation.mjs";
+import {
+  brailleRevealAnimation,
+  revealAnimation,
+} from "../services/reveal-animation.mjs";
 
 const selector = "[data-reveal]";
 
@@ -25,7 +28,7 @@ export function usePageReveal() {
       const animation = animations.get(element);
       if (animation) {
         animations.delete(element);
-        animation.cancel();
+        for (const part of animation) part.cancel();
       }
     }
 
@@ -40,16 +43,31 @@ export function usePageReveal() {
       )
         return;
 
-      const { keyframes, options } = revealAnimation(
-        element.dataset.reveal,
-        index,
-        navigation,
-      );
-      const animation = element.animate(keyframes, options);
+      const batches = element.querySelectorAll("[data-braille-batch]");
+      let animation;
+      if (element.dataset.reveal === "art" && batches.length) {
+        // Start the groups on the same frame, then remove the initial hide.
+        // Backwards fill keeps each group hidden until its own delay.
+        animation = [...batches].map((batch) => {
+          const { keyframes, options } = brailleRevealAnimation(
+            Number(batch.dataset.brailleBatch),
+            navigation,
+          );
+          return batch.animate(keyframes, options);
+        });
+        element.removeAttribute("data-assembly-pending");
+      } else {
+        const { keyframes, options } = revealAnimation(
+          element.dataset.reveal,
+          index,
+          navigation,
+        );
+        animation = [element.animate(keyframes, options)];
+      }
       animations.set(element, animation);
-      animation.onfinish = animation.oncancel = () => {
+      Promise.allSettled(animation.map((part) => part.finished)).then(() => {
         if (animations.get(element) === animation) animations.delete(element);
-      };
+      });
     }
 
     const observer = new IntersectionObserver(
@@ -70,8 +88,11 @@ export function usePageReveal() {
     );
 
     function enqueue(element) {
-      if (preference.matches || animations.has(element) || pending.has(element))
+      if (preference.matches) {
+        element.removeAttribute("data-assembly-pending");
         return;
+      }
+      if (animations.has(element) || pending.has(element)) return;
       pending.add(element);
       observer.observe(element);
     }
@@ -97,6 +118,9 @@ export function usePageReveal() {
 
     function handlePreference() {
       if (!preference.matches) return;
+      for (const element of page.querySelectorAll("[data-assembly-pending]")) {
+        element.removeAttribute("data-assembly-pending");
+      }
       observer.disconnect();
       pending.clear();
       for (const element of animations.keys()) cancel(element);

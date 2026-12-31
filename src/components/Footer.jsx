@@ -1,4 +1,3 @@
-import ZoroQuote from "./ZoroQuote.jsx";
 import SocialLinks from "./SocialLinks.jsx";
 
 export default function Footer() {
@@ -15,9 +14,6 @@ export default function Footer() {
             decoding="async"
           />
         </figure>
-        <div className="crew-note">
-          <ZoroQuote />
-        </div>
       </div>
       <SocialLinks className="footer-socials" />
       <div className="site-footer">

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { useBrailleHover } from "../hooks/useBrailleHover.js";
 import {
   ART_WIDTH,
+  REVEAL_BATCHES,
   rasterizeHandsPixels,
   encodeBraille,
   braillePaths,
@@ -34,11 +36,15 @@ function convertPhoto(image) {
   );
   const pixels = context.getImageData(0, 0, width, height).data;
   const { dots, strengths } = rasterizeHandsPixels(pixels, width, height);
-  return braillePaths(encodeBraille(dots, width, height, strengths));
+  return braillePaths(
+    encodeBraille(dots, width, height, strengths),
+    REVEAL_BATCHES,
+  );
 }
 
 export default function HandsBraille() {
   const [art, setArt] = useState(null);
+  const { bannerRef, canvasRef } = useBrailleHover(art);
 
   useEffect(() => {
     let active = true;
@@ -61,15 +67,34 @@ export default function HandsBraille() {
   if (!art) return null;
 
   return (
-    <div className="braille-banner" data-reveal="art">
+    <div
+      className="braille-banner"
+      ref={bannerRef}
+      data-reveal="art"
+      data-assembly-pending={
+        "IntersectionObserver" in window &&
+        typeof Element.prototype.animate === "function"
+          ? ""
+          : undefined
+      }
+    >
       <svg
         viewBox={`0 0 ${art.width} ${art.height}`}
         role="img"
         aria-label="Braille artwork of two hands exchanging a red flower"
       >
-        <path className="braille-hands" d={art.monochrome} />
-        <path className="braille-flower" d={art.flower} />
+        {art.batches.map(({ monochrome, flower }, index) => (
+          <g key={index} data-braille-batch={index}>
+            {monochrome && <path className="braille-hands" d={monochrome} />}
+            {flower && <path className="braille-flower" d={flower} />}
+          </g>
+        ))}
       </svg>
+      <canvas
+        ref={canvasRef}
+        className="braille-hover-canvas"
+        aria-hidden="true"
+      />
     </div>
   );
 }

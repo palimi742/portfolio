@@ -82,6 +82,9 @@ export default function Header({ theme, onToggleTheme, onNavigate }) {
   function selectSection(event, id) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return;
+    const section = document.getElementById(id);
+    if (!section) return;
+    event.preventDefault();
     pending.current = id;
     setActive(id);
     window.clearTimeout(timeout.current);
@@ -89,6 +92,18 @@ export default function Header({ theme, onToggleTheme, onNavigate }) {
       pending.current = null;
     }, 1600);
 
+    const hash = `#${id}`;
+    if (window.location.hash !== hash) {
+      window.history.pushState(window.history.state, "", hash);
+    }
+
+    // A navbar click behaves like switching pages: show the destination
+    // immediately so its entrance animation can begin without a scroll delay.
+    section.scrollIntoView({ behavior: "instant", block: "start" });
+    if (event.detail === 0) {
+      section.tabIndex = -1;
+      section.focus({ preventScroll: true });
+    }
     onNavigate?.(id);
   }
 

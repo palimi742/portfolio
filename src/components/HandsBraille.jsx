@@ -1,43 +1,43 @@
 import { useEffect, useState } from "react";
 import {
-  LISBON_CROP,
-  classifyLisbonPixels,
+  ART_WIDTH,
+  rasterizeHandsPixels,
   encodeBraille,
   braillePaths,
 } from "../services/braille-art.mjs";
 
-const SOURCE = "/assets/lisbon-art-hands.webp";
+const SOURCE = "/assets/flower-hands.jpg";
 
 function convertPhoto(image) {
-  const { left, top, right, bottom, referenceWidth, referenceHeight } =
-    LISBON_CROP;
-  const width = 208;
-  const height = 112;
+  const width = ART_WIDTH;
+  const top = image.naturalHeight * 0.11;
+  const cropHeight = image.naturalHeight * 0.86;
+  const height = Math.max(
+    4,
+    Math.round((width * cropHeight) / image.naturalWidth / 4) * 4,
+  );
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext("2d");
   if (!context) return null;
-  const scaleX = image.naturalWidth / referenceWidth;
-  const scaleY = image.naturalHeight / referenceHeight;
   context.drawImage(
     image,
-    left * scaleX,
-    top * scaleY,
-    (right - left) * scaleX,
-    (bottom - top) * scaleY,
+    0,
+    top,
+    image.naturalWidth,
+    cropHeight,
     0,
     0,
     width,
     height,
   );
   const pixels = context.getImageData(0, 0, width, height).data;
-  return braillePaths(
-    encodeBraille(classifyLisbonPixels(pixels, width, height), width, height),
-  );
+  const { dots, strengths } = rasterizeHandsPixels(pixels, width, height);
+  return braillePaths(encodeBraille(dots, width, height, strengths));
 }
 
-export default function LisbonBraille() {
+export default function HandsBraille() {
   const [art, setArt] = useState(null);
 
   useEffect(() => {
@@ -48,7 +48,7 @@ export default function LisbonBraille() {
       try {
         setArt(convertPhoto(image));
       } catch {
-        // A missing or unreadable local photograph leaves the original hero intact.
+        // The original abstract hero remains visible if conversion fails.
       }
     };
     image.src = SOURCE;
@@ -65,7 +65,7 @@ export default function LisbonBraille() {
       <svg
         viewBox={`0 0 ${art.width} ${art.height}`}
         role="img"
-        aria-label="Braille artwork of two sculpted hands with a red carnation, adapted from a Lisbon photograph"
+        aria-label="Braille artwork of two hands exchanging a red flower"
       >
         <path className="braille-hands" d={art.monochrome} />
         <path className="braille-flower" d={art.flower} />

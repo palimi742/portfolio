@@ -1,2 +1,5 @@
 # Generated Vite development cache
 node_modules/.vite/
+
+# Local image generation originals
+generated_images/

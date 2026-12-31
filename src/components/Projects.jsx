@@ -59,7 +59,9 @@ function ProjectCard({ project, open, onToggle }) {
       <p>{project.description}</p>
       <ul className="tech-list" aria-label="Technologies">
         {project.tags.map((tag) => (
-          <li key={tag}>{tag}</li>
+          <li key={tag} data-tech={tag}>
+            {tag}
+          </li>
         ))}
       </ul>
       <button

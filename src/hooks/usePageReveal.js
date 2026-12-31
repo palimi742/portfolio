@@ -29,6 +29,29 @@ export function usePageReveal() {
       }
     }
 
+    function animate(element, index, navigation = false) {
+      observer.unobserve(element);
+      pending.delete(element);
+      if (
+        preference.matches ||
+        !page.contains(element) ||
+        element.contains(document.activeElement) ||
+        animations.has(element)
+      )
+        return;
+
+      const { keyframes, options } = revealAnimation(
+        element.dataset.reveal,
+        index,
+        navigation,
+      );
+      const animation = element.animate(keyframes, options);
+      animations.set(element, animation);
+      animation.onfinish = animation.oncancel = () => {
+        if (animations.get(element) === animation) animations.delete(element);
+      };
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -40,25 +63,7 @@ export function usePageReveal() {
           );
 
         for (const [index, { target }] of visible.entries()) {
-          observer.unobserve(target);
-          pending.delete(target);
-          if (
-            preference.matches ||
-            !page.contains(target) ||
-            target.contains(document.activeElement) ||
-            animations.has(target)
-          )
-            continue;
-
-          const { keyframes, options } = revealAnimation(
-            target.dataset.reveal,
-            index,
-          );
-          const animation = target.animate(keyframes, options);
-          animations.set(target, animation);
-          animation.onfinish = animation.oncancel = () => {
-            if (animations.get(target) === animation) animations.delete(target);
-          };
+          animate(target, index);
         }
       },
       { rootMargin: "0px 0px -30px 0px", threshold: 0.01 },
@@ -112,8 +117,30 @@ export function usePageReveal() {
       if (preference.matches) return;
       const section = document.getElementById(id);
       if (!section || !page.contains(section)) return;
-      for (const element of section.querySelectorAll(selector))
-        enqueue(element);
+      const elements = [...section.querySelectorAll(selector)];
+      const visible = [];
+      const headerBottom =
+        document.querySelector(".site-header")?.getBoundingClientRect()
+          .bottom ?? 0;
+
+      // The navbar moves directly to the destination. Start its visible
+      // entrance in the same task rather than waiting for scrollend.
+      for (const element of elements) {
+        observer.unobserve(element);
+        pending.delete(element);
+        cancel(element);
+        const rect = element.getBoundingClientRect();
+        if (rect.bottom > headerBottom && rect.top < window.innerHeight - 30) {
+          visible.push({ element, rect });
+        } else {
+          enqueue(element);
+        }
+      }
+
+      visible.sort(
+        (a, b) => a.rect.top - b.rect.top || a.rect.left - b.rect.left,
+      );
+      visible.forEach(({ element }, index) => animate(element, index, true));
     };
 
     preference.addEventListener("change", handlePreference);

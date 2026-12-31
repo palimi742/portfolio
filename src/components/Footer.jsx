@@ -5,9 +5,6 @@ export default function Footer() {
   return (
     <footer>
       <div className="farewell">
-        <div className="crew-note">
-          <ZoroQuote />
-        </div>
         <figure className="crew-banner">
           <img
             src="/assets/straw-hat-crew-farewell.png"
@@ -18,6 +15,9 @@ export default function Footer() {
             decoding="async"
           />
         </figure>
+        <div className="crew-note">
+          <ZoroQuote />
+        </div>
       </div>
       <SocialLinks className="footer-socials" />
       <div className="site-footer">

@@ -1,4 +1,4 @@
-import LisbonBraille from "./LisbonBraille.jsx";
+import HandsBraille from "./HandsBraille.jsx";
 import SocialLinks from "./SocialLinks.jsx";
 
 export default function Hero() {
@@ -8,7 +8,7 @@ export default function Hero() {
         <div className="dot-field dot-field-outer"></div>
         <div className="dot-field dot-field-inner"></div>
       </div>
-      <LisbonBraille />
+      <HandsBraille />
       <div className="hero-content">
         <img
           className="profile-avatar"

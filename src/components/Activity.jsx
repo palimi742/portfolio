@@ -88,30 +88,17 @@ export default function Activity() {
   return (
     <section className="page-section activity" aria-labelledby="activity-title">
       <div className="section-heading">
-        <h2 id="activity-title" data-reveal="heading">
-          GitHub activity
-        </h2>
-        <a
-          className="text-link"
-          href={GITHUB_PROFILE}
-          target="_blank"
-          rel="noopener noreferrer"
+        <h2
+          id="activity-title"
+          className="activity-title"
+          data-reveal="heading"
+          aria-label="GitHub activity"
         >
-          Profile ↗
-        </a>
-      </div>
-      {data && calendar ? (
-        <>
-          <div className="activity-toolbar">
-            <span className="activity-total">
-              <span
-                className="social-icon social-icon-github"
-                aria-hidden="true"
-              />
-              {total === undefined
-                ? "Contribution history"
-                : `${total.toLocaleString("en-US")} contributions in ${year}`}
-            </span>
+          <span className="social-icon social-icon-github" aria-hidden="true" />
+          GitHub
+        </h2>
+        <div className="activity-controls">
+          {data && calendar && (
             <label className="activity-year">
               Year
               <select
@@ -128,7 +115,19 @@ export default function Activity() {
                 ))}
               </select>
             </label>
-          </div>
+          )}
+          <a
+            className="text-link"
+            href={GITHUB_PROFILE}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Profile ↗
+          </a>
+        </div>
+      </div>
+      {data && calendar ? (
+        <>
           <div
             className="activity-scroll"
             data-reveal="item"
@@ -141,6 +140,12 @@ export default function Activity() {
               }
             }}
             onKeyDown={moveSelection}
+            onPointerLeave={(event) => {
+              if (document.activeElement !== event.currentTarget) {
+                setSelected(null);
+              }
+            }}
+            onBlur={() => setSelected(null)}
           >
             <div
               className="activity-chart"
@@ -177,7 +182,9 @@ export default function Activity() {
             <span role="status">
               {activeCell
                 ? describeDay(activeCell)
-                : "Explore a day to see its contributions."}
+                : total === undefined
+                  ? "Contribution history"
+                  : `${total.toLocaleString("en-US")} contributions in ${year}`}
             </span>
             <span
               className="activity-legend"

@@ -1,26 +1,28 @@
+const skills = [
+  ["Languages", "Python, JavaScript, C++, C, SQL, HTML & CSS"],
+  ["Frameworks & libraries", "React, Node.js, Express.js, D3, OpenCV, NumPy"],
+  [
+    "Tools & platforms",
+    "Git, GitHub, PostgreSQL, Firebase, MySQL, Linux, Vercel, Netlify",
+  ],
+];
+
 export default function Toolkit() {
   return (
-    <section className="wrap skills section">
+    <section className="page-section toolkit" aria-labelledby="toolkit-title">
       <div className="section-heading">
-        <h2>My toolkit</h2>
-        <span>TOOLS I WORK WITH</span>
+        <h2 id="toolkit-title" data-reveal="heading">
+          Toolkit
+        </h2>
       </div>
-      <div className="skill-row">
-        <span>01 / LANGUAGES</span>
-        <p>Python · JavaScript · C++ · C · SQL · HTML &amp; CSS</p>
-      </div>
-      <div className="skill-row">
-        <span>02 / FRAMEWORKS &amp; LIBRARIES</span>
-        <p>React · Node.js · Express.js · OpenCV · NumPy</p>
-      </div>
-      <div className="skill-row">
-        <span>03 / PLATFORMS &amp; TOOLS</span>
-        <p>
-          {" "}
-          Git &amp; GitHub · Firebase · MySQL · MySQL Workbench · Linux ·
-          Netlify{" "}
-        </p>
-      </div>
+      <dl className="skill-list">
+        {skills.map(([label, items]) => (
+          <div key={label} data-reveal="item">
+            <dt>{label}</dt>
+            <dd>{items}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

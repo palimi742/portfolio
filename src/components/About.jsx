@@ -1,40 +1,29 @@
 export default function About() {
   return (
-    <section id="about" className="about">
-      <div className="wrap about-grid">
-        <div>
-          <span className="eyebrow">MEET THE DEVELOPER</span>
-          <h2>
-            Learning by
-            <br />
-            <span className="serif">building.</span>
-          </h2>
-        </div>
-        <div className="about-copy">
+    <section id="about" className="page-section" aria-labelledby="about-title">
+      <div className="section-heading">
+        <h2 id="about-title" data-reveal="heading">
+          About
+        </h2>
+      </div>
+      <div className="about-layout">
+        <div className="about-copy" data-reveal="item">
           <p>
-            {" "}
             I'm Christian, a computer science student at the University of
-            Houston, working toward my B.S. in December 2027.{" "}
+            Houston. My projects range from web applications to image processing
+            and C++ games.
           </p>
           <p>
-            {" "}
-            My projects span web applications, image processing, and C++ games.
-            I enjoy understanding how things work, from implementing an
-            algorithm from scratch to putting together a useful interface.{" "}
+            I'm part of SHPE's Web Development Committee. Alongside school, I
+            work at H-E-B, where teamwork and clear communication are part of my
+            everyday life.
           </p>
-          <p>
-            {" "}
-            I'm also part of SHPE's Web Development Committee. Alongside school,
-            I work at H-E-B, where clear communication, teamwork, and a steady
-            pace matter every day.{" "}
-          </p>
-          <div className="education">
-            <span className="dot"></span>
-            <div>
-              <strong>University of Houston</strong>
-              <span>B.S. Computer Science · Expected December 2027</span>
-            </div>
-          </div>
+        </div>
+        <div className="education" data-reveal="item">
+          <span>Education</span>
+          <strong>University of Houston</strong>
+          <p>B.S. Computer Science</p>
+          <p>Expected December 2027</p>
         </div>
       </div>
     </section>

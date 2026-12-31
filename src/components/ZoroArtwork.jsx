@@ -1,7 +1,7 @@
 export default function ZoroArtwork() {
   return (
     <svg
-      viewbox="0 0 100 110"
+      viewBox="0 0 100 110"
       role="img"
       aria-label="Original pixel art of a green-haired swordsman inspired by Zoro"
       shapeRendering="crispEdges"

@@ -1,27 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
-import ProjectVoyage from "./components/ProjectVoyage.jsx";
+import Activity from "./components/Activity.jsx";
+import Projects from "./components/Projects.jsx";
 import About from "./components/About.jsx";
 import Toolkit from "./components/Toolkit.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
-import { projects } from "./data/projects.js";
+import { useTheme } from "./hooks/useTheme.js";
+import { usePageReveal } from "./hooks/usePageReveal.js";
 
 export default function App() {
-  const [night, setNight] = useState(false);
-  const [bearingLabel, setBearingLabel] = useState(projects[0].island);
+  const { theme, toggleTheme } = useTheme();
+  const { pageRef, revealSection } = usePageReveal();
 
   useEffect(() => {
-    document.body.classList.toggle("night", night);
-  }, [night]);
-
-  useEffect(() => {
-    if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      return;
-    }
-    // Hash links opened directly must wait until React has mounted their targets.
     const target = document.getElementById(window.location.hash.slice(1));
     target?.scrollIntoView({ behavior: "instant" });
   }, []);
@@ -29,18 +22,24 @@ export default function App() {
   return (
     <>
       <Header
-        night={night}
-        onToggleTheme={() => setNight((value) => !value)}
-        onNavigate={setBearingLabel}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onNavigate={revealSection}
       />
-      <main>
-        <Hero bearingLabel={bearingLabel} />
-        <ProjectVoyage onSelectIsland={setBearingLabel} />
+      <main className="page" ref={pageRef}>
+        <Hero />
+        <Activity />
+        <Projects />
         <About />
         <Toolkit />
         <Contact />
+        <Footer />
       </main>
-      <Footer />
+      <div className="bottom-blur" aria-hidden="true">
+        <span className="blur-soft" />
+        <span className="blur-medium" />
+        <span className="blur-deep" />
+      </div>
     </>
   );
 }
